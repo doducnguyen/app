@@ -1,0 +1,28 @@
+# AGENTS.md
+
+Project goal:
+Build a media-processing backend for a web app that merges user-uploaded videos in a chosen order, optionally applies simple effects, and optionally adds user-provided narration audio.
+
+Rules:
+- Keep the first version simple and production-minded.
+- Use TypeScript for the HTTP service and a dedicated media-core module.
+- Use FFmpeg as the rendering engine.
+- Do not build a full frontend.
+- Prioritize reliability over fancy features.
+- Add tests for command generation and request validation.
+- Add clear API contracts and README docs.
+- Make all long-running rendering work happen outside of serverless edge orchestration.
+- Prefer deterministic presets over AI-generated cinematic edits.
+- Keep effect support in v1 limited to: none, cut, fade.
+- Keep narration support in v1 limited to: replace, mix.
+- Normalize inputs before concatenation.
+- Return structured job states and output URLs.
+
+Acceptance criteria:
+- The service accepts an ordered array of videos.
+- The service can render one final output video.
+- It supports an optional narration file.
+- It supports effectMode = none | cut | fade.
+- It supports narrationMode = none | replace | mix.
+- It exposes health, create-job, get-job-status endpoints.
+- It includes sample env, docs, and tests.

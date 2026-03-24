@@ -1,0 +1,33 @@
+# Product spec
+
+## App goal
+Users upload multiple videos already ordered by index.
+The system merges them into one final video.
+Optionally:
+- apply a simple effect preset
+- attach or mix a user-provided narration audio track
+
+## v1 Functional requirements
+1. Accept ordered list of video assets
+2. Normalize all inputs to a common format
+3. Merge videos in order
+4. Effect presets:
+   - none
+   - cut
+   - fade
+5. Narration:
+   - none
+   - replace_original_audio
+   - mix_with_original_audio
+6. Save output and return URL
+7. Track job status:
+   - queued
+   - processing
+   - completed
+   - failed
+
+## Non-functional requirements
+- predictable output
+- resumable job architecture
+- clear logs
+- easy integration with Lovable + Supabase
